@@ -98,6 +98,11 @@ jobs:
         uses: pypa/gh-action-pypi-publish@release/v1
         with:
           repository-url: https://test.pypi.org/legacy/
+          # TestPyPI is only a smoke test, and a manual workflow_dispatch run may
+          # already have uploaded this version. Without skip-existing, that
+          # re-upload fails with "400 File already exists" and, because the PyPI
+          # job below needs this one, blocks the real release from being uploaded.
+          skip-existing: true
         # No credentials needed here: TestPyPI is configured to trust this
         # repository/workflow via Trusted Publishing (OIDC), which mints a
         # short-lived token automatically using the id-token permission above.
