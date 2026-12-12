@@ -5,15 +5,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>plate_model_manager.utils.misc &mdash; plate-model-manager 1.4.0rc1 documentation</title>
-      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=80d5e7a1" />
+  <title>plate_model_manager.utils.misc &mdash; plate-model-manager 1.4.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/sidebar_tweaks.css?v=695f7a7b" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=67589dc7"></script>
+      <script src="../../../_static/documentation_options.js?v=9172181d"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/js/theme.js"></script>
@@ -91,12 +91,12 @@
 <span class="c1">#    with this program; if not, write to Free Software Foundation, Inc.,</span>
 <span class="c1">#    51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.</span>
 <span class="c1">#</span>
-<span class="kn">import</span> <span class="nn">logging</span>
-<span class="kn">import</span> <span class="nn">sys</span>
-<span class="kn">import</span> <span class="nn">warnings</span>
-<span class="kn">from</span> <span class="nn">pathlib</span> <span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
-<span class="kn">from</span> <span class="nn">.</span> <span class="kn">import</span> <span class="n">settings</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">settings</span>
 
 <span class="n">pmm_logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">&quot;pmm&quot;</span><span class="p">)</span>
 <span class="n">stdout_handler</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">StreamHandler</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">stdout</span><span class="p">)</span>
@@ -108,7 +108,7 @@
 
 <div class="viewcode-block" id="setup_logging">
 <a class="viewcode-back" href="../../../plate_model_manager.utils.html#plate_model_manager.utils.misc.setup_logging">[docs]</a>
-<span class="k">def</span> <span class="nf">setup_logging</span><span class="p">():</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">setup_logging</span><span class="p">():</span>
     <span class="n">pmm_logger</span><span class="o">.</span><span class="n">propagate</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="n">stdout_handler</span><span class="o">.</span><span class="n">setFormatter</span><span class="p">(</span><span class="n">formatter</span><span class="p">)</span>
     <span class="n">stdout_handler</span><span class="o">.</span><span class="n">setLevel</span><span class="p">(</span><span class="n">logging</span><span class="o">.</span><span class="n">DEBUG</span><span class="p">)</span>
@@ -125,7 +125,7 @@
 
 <div class="viewcode-block" id="add_logging_file">
 <a class="viewcode-back" href="../../../plate_model_manager.utils.html#plate_model_manager.utils.misc.add_logging_file">[docs]</a>
-<span class="k">def</span> <span class="nf">add_logging_file</span><span class="p">(</span><span class="n">filename</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;pmm.log&quot;</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="n">logging</span><span class="o">.</span><span class="n">INFO</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">add_logging_file</span><span class="p">(</span><span class="n">filename</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;pmm.log&quot;</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="n">logging</span><span class="o">.</span><span class="n">INFO</span><span class="p">):</span>
     <span class="n">Path</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="n">fh</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">FileHandler</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
     <span class="n">fh</span><span class="o">.</span><span class="n">setLevel</span><span class="p">(</span><span class="n">level</span><span class="p">)</span>
@@ -136,7 +136,7 @@
 
 <div class="viewcode-block" id="turn_on_debug_logging">
 <a class="viewcode-back" href="../../../plate_model_manager.utils.html#plate_model_manager.utils.misc.turn_on_debug_logging">[docs]</a>
-<span class="k">def</span> <span class="nf">turn_on_debug_logging</span><span class="p">():</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">turn_on_debug_logging</span><span class="p">():</span>
     <span class="n">set_logging_level</span><span class="p">(</span><span class="n">logging</span><span class="o">.</span><span class="n">DEBUG</span><span class="p">)</span>
     <span class="n">pmm_logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;The debug logging has been enabled.&quot;</span><span class="p">)</span></div>
 
@@ -144,7 +144,7 @@
 
 <div class="viewcode-block" id="set_logging_level">
 <a class="viewcode-back" href="../../../plate_model_manager.utils.html#plate_model_manager.utils.misc.set_logging_level">[docs]</a>
-<span class="k">def</span> <span class="nf">set_logging_level</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="n">logging</span><span class="o">.</span><span class="n">WARNING</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">set_logging_level</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="n">logging</span><span class="o">.</span><span class="n">WARNING</span><span class="p">):</span>
     <span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">&quot;pmm&quot;</span><span class="p">)</span>
     <span class="n">logger</span><span class="o">.</span><span class="n">setLevel</span><span class="p">(</span><span class="n">level</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">h</span> <span class="ow">in</span> <span class="n">logger</span><span class="o">.</span><span class="n">handlers</span><span class="p">:</span>
@@ -154,7 +154,7 @@
 
 <div class="viewcode-block" id="disable_stdout_logging">
 <a class="viewcode-back" href="../../../plate_model_manager.utils.html#plate_model_manager.utils.misc.disable_stdout_logging">[docs]</a>
-<span class="k">def</span> <span class="nf">disable_stdout_logging</span><span class="p">():</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">disable_stdout_logging</span><span class="p">():</span>
     <span class="n">pmm_logger</span><span class="o">.</span><span class="n">removeHandler</span><span class="p">(</span><span class="n">stdout_handler</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;The logging to stdout has been disabled.&quot;</span><span class="p">)</span></div>
 
@@ -162,7 +162,7 @@
 
 <div class="viewcode-block" id="my_warningformat">
 <a class="viewcode-back" href="../../../plate_model_manager.utils.html#plate_model_manager.utils.misc.my_warningformat">[docs]</a>
-<span class="k">def</span> <span class="nf">my_warningformat</span><span class="p">(</span><span class="n">message</span><span class="p">,</span> <span class="n">category</span><span class="p">,</span> <span class="n">filename</span><span class="p">,</span> <span class="n">lineno</span><span class="p">,</span> <span class="n">line</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">my_warningformat</span><span class="p">(</span><span class="n">message</span><span class="p">,</span> <span class="n">category</span><span class="p">,</span> <span class="n">filename</span><span class="p">,</span> <span class="n">lineno</span><span class="p">,</span> <span class="n">line</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">filename</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">lineno</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">category</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">message</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span></div>
 
 
@@ -172,7 +172,7 @@
 
 <div class="viewcode-block" id="print_warning">
 <a class="viewcode-back" href="../../../plate_model_manager.utils.html#plate_model_manager.utils.misc.print_warning">[docs]</a>
-<span class="k">def</span> <span class="nf">print_warning</span><span class="p">(</span><span class="n">msg</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">print_warning</span><span class="p">(</span><span class="n">msg</span><span class="p">):</span>
     <span class="c1"># warnings.warn(msg)</span>
     <span class="n">pmm_logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span></div>
 
@@ -180,14 +180,14 @@
 
 <div class="viewcode-block" id="print_error">
 <a class="viewcode-back" href="../../../plate_model_manager.utils.html#plate_model_manager.utils.misc.print_error">[docs]</a>
-<span class="k">def</span> <span class="nf">print_error</span><span class="p">(</span><span class="n">msg</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">print_error</span><span class="p">(</span><span class="n">msg</span><span class="p">):</span>
     <span class="n">pmm_logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span></div>
 
 
 
 <div class="viewcode-block" id="is_debug_mode">
 <a class="viewcode-back" href="../../../plate_model_manager.utils.html#plate_model_manager.utils.misc.is_debug_mode">[docs]</a>
-<span class="k">def</span> <span class="nf">is_debug_mode</span><span class="p">():</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">is_debug_mode</span><span class="p">():</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Check if the debug mode is enabled via settings.debug.</span>
 
 <span class="sd">    export PMM_DEBUG=true, or set debug = true in a settings.toml file, to enable the debug mode.</span>
@@ -196,12 +196,12 @@
 
 
 
-<span class="kn">from</span> <span class="nn">importlib.metadata</span> <span class="kn">import</span> <span class="n">PackageNotFoundError</span><span class="p">,</span> <span class="n">version</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">importlib.metadata</span><span class="w"> </span><span class="kn">import</span> <span class="n">PackageNotFoundError</span><span class="p">,</span> <span class="n">version</span>
 
 
 <div class="viewcode-block" id="get_distribution_version">
 <a class="viewcode-back" href="../../../plate_model_manager.utils.html#plate_model_manager.utils.misc.get_distribution_version">[docs]</a>
-<span class="k">def</span> <span class="nf">get_distribution_version</span><span class="p">():</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_distribution_version</span><span class="p">():</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;get the version string from the package metadata&quot;&quot;&quot;</span>
 
     <span class="k">try</span><span class="p">:</span>

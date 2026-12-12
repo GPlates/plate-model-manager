@@ -5,15 +5,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>plate_model_manager.utils.download &mdash; plate-model-manager 1.4.0rc1 documentation</title>
-      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=80d5e7a1" />
+  <title>plate_model_manager.utils.download &mdash; plate-model-manager 1.4.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/sidebar_tweaks.css?v=695f7a7b" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=67589dc7"></script>
+      <script src="../../../_static/documentation_options.js?v=9172181d"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/js/theme.js"></script>
@@ -91,15 +91,15 @@
 <span class="c1">#    with this program; if not, write to Free Software Foundation, Inc.,</span>
 <span class="c1">#    51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.</span>
 <span class="c1">#</span>
-<span class="kn">import</span> <span class="nn">json</span>
-<span class="kn">import</span> <span class="nn">logging</span>
-<span class="kn">import</span> <span class="nn">os</span>
-<span class="kn">from</span> <span class="nn">datetime</span> <span class="kn">import</span> <span class="n">datetime</span><span class="p">,</span> <span class="n">timedelta</span>
-<span class="kn">from</span> <span class="nn">pathlib</span> <span class="kn">import</span> <span class="n">Path</span>
-<span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">Union</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span><span class="p">,</span> <span class="n">timedelta</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Union</span>
 
-<span class="kn">from</span> <span class="nn">..</span> <span class="kn">import</span> <span class="n">network_aiohttp</span><span class="p">,</span> <span class="n">network_requests</span>
-<span class="kn">from</span> <span class="nn">.</span> <span class="kn">import</span> <span class="n">network</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..</span><span class="w"> </span><span class="kn">import</span> <span class="n">network_aiohttp</span><span class="p">,</span> <span class="n">network_requests</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">network</span>
 
 <span class="n">EXPIRY_TIME_FORMAT</span> <span class="o">=</span> <span class="s2">&quot;%Y/%m/</span><span class="si">%d</span><span class="s2">, %H:%M:%S&quot;</span>
 <span class="n">EXPIRE_HOURS</span> <span class="o">=</span> <span class="mi">12</span>
@@ -109,12 +109,12 @@
 <span class="c1"># {url:{new-etag:&quot;xxxx&quot;, file-size:12345, meta-etag:&quot;uuuuu&quot;}}</span>
 <span class="n">etag_and_file_size_cache</span> <span class="o">=</span> <span class="p">{}</span>
 
-<span class="kn">from</span> <span class="nn">enum</span> <span class="kn">import</span> <span class="n">Enum</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
 
 
 <div class="viewcode-block" id="HttpClient">
 <a class="viewcode-back" href="../../../plate_model_manager.utils.html#plate_model_manager.HttpClient">[docs]</a>
-<span class="k">class</span> <span class="nc">HttpClient</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">HttpClient</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
     <span class="n">REQUESTS</span> <span class="o">=</span> <span class="mi">1</span>
     <span class="n">AIOHTTP</span> <span class="o">=</span> <span class="mi">2</span></div>
 
@@ -122,12 +122,12 @@
 
 <div class="viewcode-block" id="FileDownloader">
 <a class="viewcode-back" href="../../../plate_model_manager.utils.html#plate_model_manager.FileDownloader">[docs]</a>
-<span class="k">class</span> <span class="nc">FileDownloader</span><span class="p">:</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">FileDownloader</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Class for managing single file download&quot;&quot;&quot;</span>
 
 <div class="viewcode-block" id="FileDownloader.__init__">
 <a class="viewcode-back" href="../../../generated/plate_model_manager.FileDownloader.html#plate_model_manager.FileDownloader.__init__">[docs]</a>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">file_url</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
         <span class="n">meta_filepath</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
@@ -190,7 +190,7 @@
 
 <div class="viewcode-block" id="FileDownloader.check_if_file_need_update">
 <a class="viewcode-back" href="../../../plate_model_manager.utils.html#plate_model_manager.FileDownloader.check_if_file_need_update">[docs]</a>
-    <span class="k">def</span> <span class="nf">check_if_file_need_update</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">check_if_file_need_update</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Decide whether the target file should be downloaded again.</span>
 
 <span class="sd">        Returns:</span>
@@ -307,7 +307,7 @@
 
 <div class="viewcode-block" id="FileDownloader.download_file_and_update_metadata">
 <a class="viewcode-back" href="../../../plate_model_manager.utils.html#plate_model_manager.FileDownloader.download_file_and_update_metadata">[docs]</a>
-    <span class="k">def</span> <span class="nf">download_file_and_update_metadata</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">download_file_and_update_metadata</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Download the target file and refresh its metadata cache.</span>
 
 <span class="sd">        The method selects an HTTP backend from ``self.http_client`` and then</span>
@@ -362,7 +362,7 @@
 
 <div class="viewcode-block" id="FileDownloader.update_metadata">
 <a class="viewcode-back" href="../../../plate_model_manager.utils.html#plate_model_manager.FileDownloader.update_metadata">[docs]</a>
-    <span class="k">def</span> <span class="nf">update_metadata</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">update_metadata</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Write or refresh the JSON metadata file for the current download.</span>
 
 <span class="sd">        The metadata file at ``self.meta_filepath`` is created (including</span>
@@ -398,7 +398,7 @@
 
 <div class="viewcode-block" id="FileDownloader.check_if_expire_date_need_update">
 <a class="viewcode-back" href="../../../plate_model_manager.utils.html#plate_model_manager.FileDownloader.check_if_expire_date_need_update">[docs]</a>
-    <span class="k">def</span> <span class="nf">check_if_expire_date_need_update</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">check_if_expire_date_need_update</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Return whether only the metadata expiry timestamp should be refreshed.</span>
 
 <span class="sd">        This helper is typically called after :meth:`check_if_file_need_update`</span>

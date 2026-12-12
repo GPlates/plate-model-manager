@@ -5,15 +5,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>plate_model_manager.auxiliary &mdash; plate-model-manager 1.4.0rc1 documentation</title>
-      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=80d5e7a1" />
+  <title>plate_model_manager.auxiliary &mdash; plate-model-manager 1.4.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/sidebar_tweaks.css?v=695f7a7b" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=67589dc7"></script>
+      <script src="../../_static/documentation_options.js?v=9172181d"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/js/theme.js"></script>
@@ -95,22 +95,22 @@
 <span class="c1">#</span>
 
 
-<span class="kn">import</span> <span class="nn">logging</span>
-<span class="kn">import</span> <span class="nn">os</span>
-<span class="kn">import</span> <span class="nn">re</span>
-<span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">Union</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Union</span>
 
-<span class="kn">from</span> <span class="nn">.exceptions</span> <span class="kn">import</span> <span class="n">ServerUnavailable</span>
-<span class="kn">from</span> <span class="nn">.plate_model</span> <span class="kn">import</span> <span class="n">PlateModel</span>
-<span class="kn">from</span> <span class="nn">.plate_model_manager</span> <span class="kn">import</span> <span class="n">PlateModelManager</span>
-<span class="kn">from</span> <span class="nn">.zenodo</span> <span class="kn">import</span> <span class="n">ZenodoRecord</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ServerUnavailable</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.plate_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">PlateModel</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.plate_model_manager</span><span class="w"> </span><span class="kn">import</span> <span class="n">PlateModelManager</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.zenodo</span><span class="w"> </span><span class="kn">import</span> <span class="n">ZenodoRecord</span>
 
 <span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">&quot;pmm&quot;</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="get_plate_model">
 <a class="viewcode-back" href="../../plate_model_manager.html#plate_model_manager.auxiliary.get_plate_model">[docs]</a>
-<span class="k">def</span> <span class="nf">get_plate_model</span><span class="p">(</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_plate_model</span><span class="p">(</span>
     <span class="n">model_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">data_dir</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span><span class="p">]</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Union</span><span class="p">[</span><span class="n">PlateModel</span><span class="p">,</span> <span class="kc">None</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Return a plate model instance using online lookup with local fallback.</span>
@@ -151,7 +151,7 @@
 
 <div class="viewcode-block" id="check_update">
 <a class="viewcode-back" href="../../plate_model_manager.html#plate_model_manager.auxiliary.check_update">[docs]</a>
-<span class="k">def</span> <span class="nf">check_update</span><span class="p">():</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">check_update</span><span class="p">():</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Check whether configured models have newer versions on Zenodo.</span>
 
 <span class="sd">    For each model that includes both ``URL`` and ``Version`` metadata, this</span>

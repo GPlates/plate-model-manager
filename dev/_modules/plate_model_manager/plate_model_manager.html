@@ -5,15 +5,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>plate_model_manager.plate_model_manager &mdash; plate-model-manager 1.4.0rc1 documentation</title>
-      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=80d5e7a1" />
+  <title>plate_model_manager.plate_model_manager &mdash; plate-model-manager 1.4.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/sidebar_tweaks.css?v=695f7a7b" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=67589dc7"></script>
+      <script src="../../_static/documentation_options.js?v=9172181d"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/js/theme.js"></script>
@@ -91,25 +91,25 @@
 <span class="c1">#    with this program; if not, write to Free Software Foundation, Inc.,</span>
 <span class="c1">#    51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.</span>
 <span class="c1">#</span>
-<span class="kn">import</span> <span class="nn">json</span>
-<span class="kn">import</span> <span class="nn">logging</span>
-<span class="kn">import</span> <span class="nn">os</span>
-<span class="kn">import</span> <span class="nn">re</span>
-<span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">Union</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">Union</span>
 
-<span class="kn">import</span> <span class="nn">requests</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
 
-<span class="kn">from</span> <span class="nn">.utils.enums</span> <span class="kn">import</span> <span class="n">ReferenceFrame</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.utils.enums</span><span class="w"> </span><span class="kn">import</span> <span class="n">ReferenceFrame</span>
 
-<span class="kn">from</span> <span class="nn">.exceptions</span> <span class="kn">import</span> <span class="n">InvalidConfigFile</span><span class="p">,</span> <span class="n">ServerUnavailable</span>
-<span class="kn">from</span> <span class="nn">.plate_model</span> <span class="kn">import</span> <span class="n">PlateModel</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">InvalidConfigFile</span><span class="p">,</span> <span class="n">ServerUnavailable</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.plate_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">PlateModel</span>
 
 <span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">&quot;pmm&quot;</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="PlateModelManager">
 <a class="viewcode-back" href="../../plate_model_manager.html#plate_model_manager.PlateModelManager">[docs]</a>
-<span class="k">class</span> <span class="nc">PlateModelManager</span><span class="p">:</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">PlateModelManager</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Manage discovery and loading of plate reconstruction model metadata.</span>
 
 <span class="sd">    Model manifests can be loaded from a local file or an HTTP(S) endpoint.</span>
@@ -130,7 +130,7 @@
 
 <div class="viewcode-block" id="PlateModelManager.__init__">
 <a class="viewcode-back" href="../../generated/plate_model_manager.PlateModelManager.html#plate_model_manager.PlateModelManager.__init__">[docs]</a>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model_manifest</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">)):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model_manifest</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">)):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Create a :class:`PlateModelManager` instance.</span>
 
 <span class="sd">        If ``model_manifest`` is omitted, the manager probes known PMM manifest</span>
@@ -196,7 +196,7 @@
 
 
     <span class="nd">@property</span>
-    <span class="k">def</span> <span class="nf">models</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">models</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Return metadata for all configured models.</span>
 
 <span class="sd">        :returns: Mapping from model names to model entries.</span>
@@ -211,10 +211,10 @@
             <span class="p">)</span>
 
     <span class="nd">@models</span><span class="o">.</span><span class="n">setter</span>
-    <span class="k">def</span> <span class="nf">models</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">var</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">models</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">var</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_models</span> <span class="o">=</span> <span class="n">var</span>
 
-    <span class="k">def</span> <span class="nf">_replace_vars_with_values</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">var_dict</span><span class="p">,</span> <span class="n">json_obj</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_replace_vars_with_values</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">var_dict</span><span class="p">,</span> <span class="n">json_obj</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Expand template variables in-place within a manifest dictionary.</span>
 
 <span class="sd">        Variables use the marker format ``@&lt;&lt;name&gt;&gt;@`` and are resolved from</span>
@@ -237,7 +237,7 @@
             <span class="k">else</span><span class="p">:</span>
                 <span class="k">continue</span>
 
-    <span class="k">def</span> <span class="nf">_resolve_model_config</span><span class="p">(</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_resolve_model_config</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">model_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
         <span class="n">data_dir</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
@@ -291,7 +291,7 @@
 
 <div class="viewcode-block" id="PlateModelManager.get_model">
 <a class="viewcode-back" href="../../plate_model_manager.html#plate_model_manager.PlateModelManager.get_model">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_model</span><span class="p">(</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_model</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">model_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;default&quot;</span><span class="p">,</span>
         <span class="n">data_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;.&quot;</span><span class="p">,</span>
@@ -350,7 +350,7 @@
 
 <div class="viewcode-block" id="PlateModelManager.get_available_model_names">
 <a class="viewcode-back" href="../../plate_model_manager.html#plate_model_manager.PlateModelManager.get_available_model_names">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_available_model_names</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_available_model_names</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Return all model keys from the loaded manifest.</span>
 
 <span class="sd">        :returns: Available model names and aliases.</span>
@@ -362,7 +362,7 @@
 <div class="viewcode-block" id="PlateModelManager.get_local_available_model_names">
 <a class="viewcode-back" href="../../plate_model_manager.html#plate_model_manager.PlateModelManager.get_local_available_model_names">[docs]</a>
     <span class="nd">@staticmethod</span>
-    <span class="k">def</span> <span class="nf">get_local_available_model_names</span><span class="p">(</span><span class="n">local_dir</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_local_available_model_names</span><span class="p">(</span><span class="n">local_dir</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Return locally available model names from ``local_dir``.</span>
 
 <span class="sd">        :param local_dir: The local folder containing models.</span>
@@ -382,7 +382,7 @@
 <div class="viewcode-block" id="PlateModelManager.get_default_repo_url">
 <a class="viewcode-back" href="../../plate_model_manager.html#plate_model_manager.PlateModelManager.get_default_repo_url">[docs]</a>
     <span class="nd">@staticmethod</span>
-    <span class="k">def</span> <span class="nf">get_default_repo_url</span><span class="p">():</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_default_repo_url</span><span class="p">():</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the first reachable default model-manifest URL.</span>
 
 <span class="sd">        Endpoints are probed in order using HTTP ``HEAD`` requests.</span>
@@ -417,7 +417,7 @@
 
 <div class="viewcode-block" id="PlateModelManager.download_all_models">
 <a class="viewcode-back" href="../../plate_model_manager.html#plate_model_manager.PlateModelManager.download_all_models">[docs]</a>
-    <span class="k">def</span> <span class="nf">download_all_models</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;./&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">download_all_models</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;./&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Download layer data for all available models into ``data_dir``.</span>
 
 <span class="sd">        :param data_dir: Destination directory for downloaded model data.</span>

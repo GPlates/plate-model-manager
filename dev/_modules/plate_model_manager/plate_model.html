@@ -5,15 +5,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>plate_model_manager.plate_model &mdash; plate-model-manager 1.4.0rc1 documentation</title>
-      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=80d5e7a1" />
+  <title>plate_model_manager.plate_model &mdash; plate-model-manager 1.4.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/sidebar_tweaks.css?v=695f7a7b" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=67589dc7"></script>
+      <script src="../../_static/documentation_options.js?v=9172181d"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/js/theme.js"></script>
@@ -91,22 +91,22 @@
 <span class="c1">#    with this program; if not, write to Free Software Foundation, Inc.,</span>
 <span class="c1">#    51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.</span>
 <span class="c1">#</span>
-<span class="kn">import</span> <span class="nn">asyncio</span>
-<span class="kn">import</span> <span class="nn">concurrent.futures</span>
-<span class="kn">import</span> <span class="nn">functools</span>
-<span class="kn">import</span> <span class="nn">glob</span>
-<span class="kn">import</span> <span class="nn">json</span>
-<span class="kn">import</span> <span class="nn">logging</span>
-<span class="kn">import</span> <span class="nn">os</span>
-<span class="kn">import</span> <span class="nn">shutil</span>
-<span class="kn">from</span> <span class="nn">datetime</span> <span class="kn">import</span> <span class="n">datetime</span>
-<span class="kn">from</span> <span class="nn">pathlib</span> <span class="kn">import</span> <span class="n">Path</span>
-<span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Union</span><span class="p">,</span> <span class="n">overload</span><span class="p">,</span> <span class="n">Literal</span><span class="p">,</span> <span class="n">Tuple</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">concurrent.futures</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">functools</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">glob</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Union</span><span class="p">,</span> <span class="n">overload</span><span class="p">,</span> <span class="n">Literal</span><span class="p">,</span> <span class="n">Tuple</span>
 
-<span class="kn">from</span> <span class="nn">plate_model_manager.utils.enums</span> <span class="kn">import</span> <span class="n">GenerationMethod</span><span class="p">,</span> <span class="n">ReferenceFrame</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">plate_model_manager.utils.enums</span><span class="w"> </span><span class="kn">import</span> <span class="n">GenerationMethod</span><span class="p">,</span> <span class="n">ReferenceFrame</span>
 
-<span class="kn">from</span> <span class="nn">.exceptions</span> <span class="kn">import</span> <span class="n">LayerNotFoundInModel</span>
-<span class="kn">from</span> <span class="nn">.utils</span> <span class="kn">import</span> <span class="n">download</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">LayerNotFoundInModel</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">download</span>
 
 <span class="n">METADATA_FILENAME</span> <span class="o">=</span> <span class="s2">&quot;.metadata.json&quot;</span>
 <span class="n">README_FILENAME</span> <span class="o">=</span> <span class="s2">&quot;readme.txt&quot;</span>
@@ -130,7 +130,7 @@
 
 <div class="viewcode-block" id="PlateModel">
 <a class="viewcode-back" href="../../plate_model_manager.html#plate_model_manager.PlateModel">[docs]</a>
-<span class="k">class</span> <span class="nc">PlateModel</span><span class="p">:</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">PlateModel</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Download and manage files for a plate reconstruction model.</span>
 
 <span class="sd">    In most workflows, create instances through</span>
@@ -156,7 +156,7 @@
 
 <div class="viewcode-block" id="PlateModel.__init__">
 <a class="viewcode-back" href="../../generated/plate_model_manager.PlateModel.html#plate_model_manager.PlateModel.__init__">[docs]</a>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">model_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
         <span class="n">model_cfg</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
@@ -231,7 +231,7 @@
 
 
     <span class="nd">@property</span>
-    <span class="k">def</span> <span class="nf">model</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">model</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Return model metadata for this instance.</span>
 
 <span class="sd">        :returns: Model configuration dictionary.</span>
@@ -246,14 +246,14 @@
             <span class="p">)</span>
 
     <span class="nd">@model</span><span class="o">.</span><span class="n">setter</span>
-    <span class="k">def</span> <span class="nf">model</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">var</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">model</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">var</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">var</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
                 <span class="s2">&quot;You are trying to set the &#39;model configuration&#39; to None. I will allow this. But I hope you know what you are doing!!!&quot;</span>
             <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_model</span> <span class="o">=</span> <span class="n">var</span>
 
-    <span class="k">def</span> <span class="nf">__getstate__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">__getstate__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Return picklable instance state without executor or event loop.&quot;&quot;&quot;</span>
         <span class="n">attributes</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
         <span class="n">attributes</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">&quot;executor&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
@@ -261,7 +261,7 @@
         <span class="n">attributes</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">&quot;run&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">attributes</span>
 
-    <span class="k">def</span> <span class="nf">__setstate__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">__setstate__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Restore instance state and recreate async helpers when writable.&quot;&quot;&quot;</span>
         <span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span> <span class="o">=</span> <span class="n">state</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">readonly</span><span class="p">:</span>
@@ -271,7 +271,7 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">run</span> <span class="o">=</span> <span class="n">functools</span><span class="o">.</span><span class="n">partial</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">loop</span><span class="o">.</span><span class="n">run_in_executor</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">executor</span><span class="p">)</span>
             <span class="n">asyncio</span><span class="o">.</span><span class="n">set_event_loop</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">loop</span><span class="p">)</span>
 
-    <span class="k">def</span> <span class="fm">__del__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__del__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Close the event loop when the instance is garbage collected.&quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">&quot;readonly&quot;</span><span class="p">,</span> <span class="kc">True</span><span class="p">):</span>
             <span class="k">try</span><span class="p">:</span>
@@ -283,7 +283,7 @@
 
 <div class="viewcode-block" id="PlateModel.get_cfg">
 <a class="viewcode-back" href="../../plate_model_manager.html#plate_model_manager.PlateModel.get_cfg">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_cfg</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_cfg</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the model configuration dictionary.</span>
 
 <span class="sd">        :returns: Model metadata dictionary.</span>
@@ -294,7 +294,7 @@
 
 <div class="viewcode-block" id="PlateModel.get_model_dir">
 <a class="viewcode-back" href="../../plate_model_manager.html#plate_model_manager.PlateModel.get_model_dir">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_model_dir</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_model_dir</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the local directory path for this model.</span>
 
 <span class="sd">        In writable mode, the model directory is created when missing.</span>
@@ -316,7 +316,7 @@
 
 <div class="viewcode-block" id="PlateModel.get_data_dir">
 <a class="viewcode-back" href="../../plate_model_manager.html#plate_model_manager.PlateModel.get_data_dir">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_data_dir</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_data_dir</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the parent directory containing downloaded models.</span>
 
 <span class="sd">        :returns: Data directory path.</span>
@@ -326,13 +326,13 @@
 
 
     <span class="nd">@property</span>
-    <span class="k">def</span> <span class="nf">model_dir</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">model_dir</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the model folder path under ``data_dir``.&quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_model_dir</span><span class="p">()</span>
 
 <div class="viewcode-block" id="PlateModel.set_data_dir">
 <a class="viewcode-back" href="../../plate_model_manager.html#plate_model_manager.PlateModel.set_data_dir">[docs]</a>
-    <span class="k">def</span> <span class="nf">set_data_dir</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">new_dir</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_data_dir</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">new_dir</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Set a new parent directory for this model.</span>
 
 <span class="sd">        :param new_dir: New data directory path.</span>
@@ -342,21 +342,21 @@
 
 <div class="viewcode-block" id="PlateModel.get_big_time">
 <a class="viewcode-back" href="../../plate_model_manager.html#plate_model_manager.PlateModel.get_big_time">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_big_time</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_big_time</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the maximum reconstruction time in Ma.&quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="p">[</span><span class="s2">&quot;BigTime&quot;</span><span class="p">]</span></div>
 
 
 <div class="viewcode-block" id="PlateModel.get_small_time">
 <a class="viewcode-back" href="../../plate_model_manager.html#plate_model_manager.PlateModel.get_small_time">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_small_time</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_small_time</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the minimum reconstruction time in Ma.&quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="p">[</span><span class="s2">&quot;SmallTime&quot;</span><span class="p">]</span></div>
 
 
 <div class="viewcode-block" id="PlateModel.get_avail_layers">
 <a class="viewcode-back" href="../../plate_model_manager.html#plate_model_manager.PlateModel.get_avail_layers">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_avail_layers</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_avail_layers</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Return all available geometry layer names in this model.</span>
 
 <span class="sd">        :returns: Layer names.</span>
@@ -369,18 +369,18 @@
 
 
     <span class="nd">@overload</span>
-    <span class="k">def</span> <span class="nf">get_rotation_model</span><span class="p">(</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_rotation_model</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">reference_frame</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="n">ReferenceFrame</span><span class="o">.</span><span class="n">PmagReferenceFrame</span><span class="p">]</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="nb">int</span><span class="p">]:</span> <span class="o">...</span>
 
     <span class="nd">@overload</span>
-    <span class="k">def</span> <span class="nf">get_rotation_model</span><span class="p">(</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_rotation_model</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">reference_frame</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">ReferenceFrame</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Union</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="nb">int</span><span class="p">]]:</span> <span class="o">...</span>
 
 <div class="viewcode-block" id="PlateModel.get_rotation_model">
 <a class="viewcode-back" href="../../plate_model_manager.html#plate_model_manager.PlateModel.get_rotation_model">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_rotation_model</span><span class="p">(</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_rotation_model</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">reference_frame</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">ReferenceFrame</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">):</span>
@@ -450,7 +450,7 @@
 
 <div class="viewcode-block" id="PlateModel.get_coastlines">
 <a class="viewcode-back" href="../../plate_model_manager.html#plate_model_manager.PlateModel.get_coastlines">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_coastlines</span><span class="p">(</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_coastlines</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">return_none_if_not_exist</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Union</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="kc">None</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Return local file paths for the ``Coastlines`` layer.&quot;&quot;&quot;</span>
@@ -461,7 +461,7 @@
 
 <div class="viewcode-block" id="PlateModel.get_static_polygons">
 <a class="viewcode-back" href="../../plate_model_manager.html#plate_model_manager.PlateModel.get_static_polygons">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_static_polygons</span><span class="p">(</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_static_polygons</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">return_none_if_not_exist</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Union</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="kc">None</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Return local file paths for the ``StaticPolygons`` layer.&quot;&quot;&quot;</span>
@@ -472,7 +472,7 @@
 
 <div class="viewcode-block" id="PlateModel.get_continental_polygons">
 <a class="viewcode-back" href="../../plate_model_manager.html#plate_model_manager.PlateModel.get_continental_polygons">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_continental_polygons</span><span class="p">(</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_continental_polygons</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">return_none_if_not_exist</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Union</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="kc">None</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Return local file paths for the ``ContinentalPolygons`` layer.&quot;&quot;&quot;</span>
@@ -483,7 +483,7 @@
 
 <div class="viewcode-block" id="PlateModel.get_topologies">
 <a class="viewcode-back" href="../../plate_model_manager.html#plate_model_manager.PlateModel.get_topologies">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_topologies</span><span class="p">(</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_topologies</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">return_none_if_not_exist</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Union</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="kc">None</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Return local file paths for the ``Topologies`` layer.&quot;&quot;&quot;</span>
@@ -494,7 +494,7 @@
 
 <div class="viewcode-block" id="PlateModel.get_COBs">
 <a class="viewcode-back" href="../../plate_model_manager.html#plate_model_manager.PlateModel.get_COBs">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_COBs</span><span class="p">(</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_COBs</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">return_none_if_not_exist</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Union</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="kc">None</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Return local file paths for the ``COBs`` layer.&quot;&quot;&quot;</span>
@@ -503,7 +503,7 @@
 
 <div class="viewcode-block" id="PlateModel.get_vector_data">
 <a class="viewcode-back" href="../../plate_model_manager.html#plate_model_manager.PlateModel.get_vector_data">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_vector_data</span><span class="p">(</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_vector_data</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">return_none_if_not_exist</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Union</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="kc">None</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Return local file paths for the vector data in this model.</span>
@@ -525,9 +525,38 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_layer</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">return_none_if_not_exist</span><span class="o">=</span><span class="n">return_none_if_not_exist</span><span class="p">)</span></div>
 
 
+    <span class="k">def</span><span class="w"> </span><span class="nf">_check_layer_name</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">layer_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Make sure ``layer_name`` is a configured geometry layer (or ``Rotations``).</span>
+
+<span class="sd">        Without this check, :meth:`get_layer` called in readonly mode with a name</span>
+<span class="sd">        that is not a geometry layer (for example a time-dependent raster such as</span>
+<span class="sd">        ``AgeGrids``) silently returns an empty list instead of raising an error.</span>
+
+<span class="sd">        :param layer_name: Layer name to check.</span>
+<span class="sd">        :raises LayerNotFoundInModel: If ``layer_name`` is not a configured geometry</span>
+<span class="sd">            layer. If it is a time-dependent raster name, the message points the</span>
+<span class="sd">            caller to :meth:`get_raster`.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span> <span class="ow">or</span> <span class="n">layer_name</span> <span class="o">==</span> <span class="s2">&quot;Rotations&quot;</span><span class="p">:</span>
+            <span class="k">return</span>
+        <span class="k">if</span> <span class="n">layer_name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;Layers&quot;</span><span class="p">,</span> <span class="p">{}):</span>
+            <span class="k">return</span>
+
+        <span class="n">raster_names</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_avail_time_dependent_raster_names</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">layer_name</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="p">[</span><span class="n">name</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">raster_names</span><span class="p">]:</span>
+            <span class="k">raise</span> <span class="n">LayerNotFoundInModel</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="n">layer_name</span><span class="si">}</span><span class="s2">&#39; is a time-dependent raster, not a geometry layer, in model(</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">model_name</span><span class="si">}</span><span class="s2">). &quot;</span>
+                <span class="o">+</span> <span class="sa">f</span><span class="s2">&quot;Use get_raster(&#39;</span><span class="si">{</span><span class="n">layer_name</span><span class="si">}</span><span class="s2">&#39;, time) or get_rasters(&#39;</span><span class="si">{</span><span class="n">layer_name</span><span class="si">}</span><span class="s2">&#39;, times) instead of get_layer().&quot;</span>
+            <span class="p">)</span>
+        <span class="k">raise</span> <span class="n">LayerNotFoundInModel</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;The layer(</span><span class="si">{</span><span class="n">layer_name</span><span class="si">}</span><span class="s2">) was not found in model(</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">model_name</span><span class="si">}</span><span class="s2">). &quot;</span>
+            <span class="o">+</span> <span class="sa">f</span><span class="s2">&quot;Available layers: </span><span class="si">{</span><span class="s1">&#39;, &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;Layers&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">{})</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span><span class="si">}</span><span class="s2">. &quot;</span>
+            <span class="o">+</span> <span class="s2">&quot;For time-dependent rasters, use get_raster() or get_rasters().&quot;</span>
+        <span class="p">)</span>
+
 <div class="viewcode-block" id="PlateModel.get_layer">
 <a class="viewcode-back" href="../../plate_model_manager.html#plate_model_manager.PlateModel.get_layer">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_layer</span><span class="p">(</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_layer</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">layer_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">return_none_if_not_exist</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Union</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="kc">None</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Return local file paths for a geometry layer in this model.</span>
@@ -553,6 +582,7 @@
 <span class="sd">            ``return_none_if_not_exist`` is ``False``.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">try</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_check_layer_name</span><span class="p">(</span><span class="n">layer_name</span><span class="p">)</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">readonly</span><span class="p">:</span>
                 <span class="n">layer_folder</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_download_layer_files</span><span class="p">(</span><span class="n">layer_name</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
@@ -575,7 +605,7 @@
 
 <div class="viewcode-block" id="PlateModel.get_layer_metadata">
 <a class="viewcode-back" href="../../plate_model_manager.html#plate_model_manager.PlateModel.get_layer_metadata">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_layer_metadata</span><span class="p">(</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_layer_metadata</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">layer_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">return_none_if_not_exist</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Union</span><span class="p">[</span><span class="n">Dict</span><span class="p">,</span> <span class="kc">None</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Return metadata for a layer as a dictionary.</span>
@@ -600,6 +630,7 @@
 
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">try</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_check_layer_name</span><span class="p">(</span><span class="n">layer_name</span><span class="p">)</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">readonly</span><span class="p">:</span>
                 <span class="n">layer_folder</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_download_layer_files</span><span class="p">(</span><span class="n">layer_name</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
@@ -624,7 +655,7 @@
                 <span class="k">raise</span> <span class="n">e</span></div>
 
 
-    <span class="k">def</span> <span class="nf">_best_effort_to_get_raster_name_from_config</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">raster_name</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_best_effort_to_get_raster_name_from_config</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">raster_name</span><span class="p">):</span>
         <span class="k">if</span> <span class="n">raster_name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;TimeDepRasters&quot;</span><span class="p">,</span> <span class="p">{}):</span>
             <span class="k">return</span> <span class="n">raster_name</span>
         <span class="k">else</span><span class="p">:</span>
@@ -636,7 +667,7 @@
                     <span class="k">return</span> <span class="n">name</span>
         <span class="k">return</span> <span class="kc">None</span>
 
-    <span class="k">def</span> <span class="nf">_resolve_raster_name</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">raster_name</span><span class="p">,</span> <span class="n">reference_frame</span><span class="p">,</span> <span class="n">generated_from</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_resolve_raster_name</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">raster_name</span><span class="p">,</span> <span class="n">reference_frame</span><span class="p">,</span> <span class="n">generated_from</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Resolve a canonical time-dependent raster key from optional suffixes.</span>
 
 <span class="sd">        :param raster_name: Base raster name.</span>
@@ -711,7 +742,7 @@
 
 <div class="viewcode-block" id="PlateModel.get_raster">
 <a class="viewcode-back" href="../../plate_model_manager.html#plate_model_manager.PlateModel.get_raster">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_raster</span><span class="p">(</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_raster</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">raster_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
         <span class="n">time</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span>
@@ -760,7 +791,7 @@
 
 <div class="viewcode-block" id="PlateModel.get_rasters">
 <a class="viewcode-back" href="../../plate_model_manager.html#plate_model_manager.PlateModel.get_rasters">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_rasters</span><span class="p">(</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_rasters</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">raster_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
         <span class="n">times</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">]],</span>
@@ -813,7 +844,7 @@
 
 <div class="viewcode-block" id="PlateModel.get_age_grid">
 <a class="viewcode-back" href="../../plate_model_manager.html#plate_model_manager.PlateModel.get_age_grid">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_age_grid</span><span class="p">(</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_age_grid</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">time</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span>
         <span class="n">reference_frame</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">ReferenceFrame</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -825,7 +856,7 @@
 
 <div class="viewcode-block" id="PlateModel.get_age_grids">
 <a class="viewcode-back" href="../../plate_model_manager.html#plate_model_manager.PlateModel.get_age_grids">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_age_grids</span><span class="p">(</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_age_grids</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">times</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">]],</span>
         <span class="n">reference_frame</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">ReferenceFrame</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -837,7 +868,7 @@
 
 <div class="viewcode-block" id="PlateModel.get_spreading_rate_grid">
 <a class="viewcode-back" href="../../plate_model_manager.html#plate_model_manager.PlateModel.get_spreading_rate_grid">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_spreading_rate_grid</span><span class="p">(</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_spreading_rate_grid</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">time</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span>
         <span class="n">reference_frame</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">ReferenceFrame</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -849,7 +880,7 @@
 
 <div class="viewcode-block" id="PlateModel.get_spreading_rate_grids">
 <a class="viewcode-back" href="../../plate_model_manager.html#plate_model_manager.PlateModel.get_spreading_rate_grids">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_spreading_rate_grids</span><span class="p">(</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_spreading_rate_grids</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">times</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">]],</span>
         <span class="n">reference_frame</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">ReferenceFrame</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -859,7 +890,7 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_rasters</span><span class="p">(</span><span class="s2">&quot;SpreadingRate&quot;</span><span class="p">,</span> <span class="n">times</span><span class="p">,</span> <span class="n">reference_frame</span><span class="p">,</span> <span class="n">generated_from</span><span class="p">)</span></div>
 
 
-    <span class="k">def</span> <span class="nf">_create_readme_content</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_create_readme_content</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Return a human-readable string summarising the model metadata for readme.txt.&quot;&quot;&quot;</span>
         <span class="n">lines</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Model: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">model_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
@@ -897,7 +928,7 @@
 
 <div class="viewcode-block" id="PlateModel.create_model_dir">
 <a class="viewcode-back" href="../../plate_model_manager.html#plate_model_manager.PlateModel.create_model_dir">[docs]</a>
-    <span class="k">def</span> <span class="nf">create_model_dir</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">create_model_dir</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Ensure the model folder exists and refresh local metadata files.</span>
 
 <span class="sd">        This method creates ``self.model_dir`` when missing, then always rewrites</span>
@@ -937,7 +968,7 @@
 <div class="viewcode-block" id="PlateModel.is_model_dir">
 <a class="viewcode-back" href="../../plate_model_manager.html#plate_model_manager.PlateModel.is_model_dir">[docs]</a>
     <span class="nd">@staticmethod</span>
-    <span class="k">def</span> <span class="nf">is_model_dir</span><span class="p">(</span><span class="n">folder_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_model_dir</span><span class="p">(</span><span class="n">folder_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Return whether ``folder_path`` looks like a local model directory.&quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">folder_path</span><span class="p">)</span> <span class="ow">and</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span>
             <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">folder_path</span><span class="si">}</span><span class="s2">/.metadata.json&quot;</span>
@@ -946,7 +977,7 @@
 
 <div class="viewcode-block" id="PlateModel.purge">
 <a class="viewcode-back" href="../../plate_model_manager.html#plate_model_manager.PlateModel.purge">[docs]</a>
-    <span class="k">def</span> <span class="nf">purge</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">purge</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Delete the model directory and all files under it, if present.&quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">model_dir</span><span class="p">):</span>
             <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">model_dir</span><span class="p">)</span></div>
@@ -954,7 +985,7 @@
 
 <div class="viewcode-block" id="PlateModel.purge_layer">
 <a class="viewcode-back" href="../../plate_model_manager.html#plate_model_manager.PlateModel.purge_layer">[docs]</a>
-    <span class="k">def</span> <span class="nf">purge_layer</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">layer_name</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">purge_layer</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">layer_name</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Delete a local layer directory for ``layer_name``, if present.&quot;&quot;&quot;</span>
         <span class="n">layer_path</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">model_dir</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">layer_name</span><span class="si">}</span><span class="s2">&quot;</span>
         <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">layer_path</span><span class="p">):</span>
@@ -963,14 +994,14 @@
 
 <div class="viewcode-block" id="PlateModel.purge_time_dependent_rasters">
 <a class="viewcode-back" href="../../plate_model_manager.html#plate_model_manager.PlateModel.purge_time_dependent_rasters">[docs]</a>
-    <span class="k">def</span> <span class="nf">purge_time_dependent_rasters</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">raster_name</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">purge_time_dependent_rasters</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">raster_name</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Delete local cached rasters for ``raster_name``, if present.&quot;&quot;&quot;</span>
         <span class="n">raster_path</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">model_dir</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">raster_name</span><span class="si">}</span><span class="s2">&quot;</span>
         <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">raster_path</span><span class="p">):</span>
             <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="n">raster_path</span><span class="p">)</span></div>
 
 
-    <span class="k">def</span> <span class="nf">_download_layer_files</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">layer_name</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_download_layer_files</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">layer_name</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Download and cache files for one layer, then return its folder path.</span>
 
 <span class="sd">        Prefer :meth:`get_layer` for normal usage. This lower-level helper is</span>
@@ -1022,7 +1053,7 @@
 
 <div class="viewcode-block" id="PlateModel.download_all_layers">
 <a class="viewcode-back" href="../../plate_model_manager.html#plate_model_manager.PlateModel.download_all_layers">[docs]</a>
-    <span class="k">def</span> <span class="nf">download_all_layers</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">download_all_layers</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Download all configured layers for this model.</span>
 
 <span class="sd">        This includes ``Rotations`` when available, plus every entry under</span>
@@ -1031,7 +1062,7 @@
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">readonly</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s2">&quot;Unable to download all layers in readonly mode.&quot;</span><span class="p">)</span>
 
-        <span class="k">async</span> <span class="k">def</span> <span class="nf">f</span><span class="p">():</span>
+        <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">():</span>
             <span class="n">tasks</span> <span class="o">=</span> <span class="p">[]</span>
             <span class="k">if</span> <span class="s2">&quot;Rotations&quot;</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="p">:</span>
                 <span class="n">tasks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_download_layer_files</span><span class="p">,</span> <span class="s2">&quot;Rotations&quot;</span><span class="p">))</span>
@@ -1045,7 +1076,7 @@
         <span class="k">try</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">loop</span><span class="o">.</span><span class="n">run_until_complete</span><span class="p">(</span><span class="n">f</span><span class="p">())</span>
         <span class="k">except</span> <span class="ne">RuntimeError</span><span class="p">:</span>
-            <span class="kn">import</span> <span class="nn">nest_asyncio</span>
+            <span class="kn">import</span><span class="w"> </span><span class="nn">nest_asyncio</span>
 
             <span class="n">nest_asyncio</span><span class="o">.</span><span class="n">apply</span><span class="p">()</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">loop</span><span class="o">.</span><span class="n">run_until_complete</span><span class="p">(</span><span class="n">f</span><span class="p">())</span></div>
@@ -1053,7 +1084,7 @@
 
 <div class="viewcode-block" id="PlateModel.get_avail_time_dependent_raster_names">
 <a class="viewcode-back" href="../../plate_model_manager.html#plate_model_manager.PlateModel.get_avail_time_dependent_raster_names">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_avail_time_dependent_raster_names</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_avail_time_dependent_raster_names</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Return configured names of time-dependent rasters.</span>
 
 <span class="sd">        :returns: Raster names from ``TimeDepRasters``, or an empty list when</span>
@@ -1068,7 +1099,7 @@
 
 <div class="viewcode-block" id="PlateModel.download_time_dependent_rasters">
 <a class="viewcode-back" href="../../plate_model_manager.html#plate_model_manager.PlateModel.download_time_dependent_rasters">[docs]</a>
-    <span class="k">def</span> <span class="nf">download_time_dependent_rasters</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">raster_name</span><span class="p">,</span> <span class="n">times</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">download_time_dependent_rasters</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">raster_name</span><span class="p">,</span> <span class="n">times</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Download and cache a time series of rasters for ``raster_name``.</span>
 
 <span class="sd">        :param raster_name: Raster key in ``model[&quot;TimeDepRasters&quot;]``.</span>
@@ -1087,7 +1118,7 @@
             <span class="ow">and</span> <span class="n">raster_name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="p">[</span><span class="s2">&quot;TimeDepRasters&quot;</span><span class="p">]</span>
         <span class="p">):</span>
 
-            <span class="k">async</span> <span class="k">def</span> <span class="nf">f</span><span class="p">():</span>
+            <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">():</span>
                 <span class="k">nonlocal</span> <span class="n">times</span>
                 <span class="n">tasks</span> <span class="o">=</span> <span class="p">[]</span>
 
@@ -1109,7 +1140,7 @@
             <span class="k">try</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">loop</span><span class="o">.</span><span class="n">run_until_complete</span><span class="p">(</span><span class="n">f</span><span class="p">())</span>
             <span class="k">except</span> <span class="ne">RuntimeError</span><span class="p">:</span>
-                <span class="kn">import</span> <span class="nn">nest_asyncio</span>
+                <span class="kn">import</span><span class="w"> </span><span class="nn">nest_asyncio</span>
 
                 <span class="n">nest_asyncio</span><span class="o">.</span><span class="n">apply</span><span class="p">()</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">loop</span><span class="o">.</span><span class="n">run_until_complete</span><span class="p">(</span><span class="n">f</span><span class="p">())</span>
@@ -1120,7 +1151,7 @@
             <span class="p">)</span></div>
 
 
-    <span class="k">def</span> <span class="nf">_download_raster</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">url</span><span class="p">,</span> <span class="n">dst_path</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_download_raster</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">url</span><span class="p">,</span> <span class="n">dst_path</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Download one raster file to ``dst_path`` with metadata tracking.</span>
 
 <span class="sd">        A per-file metadata JSON is stored under ``{dst_path}/.metadata`` and</span>
@@ -1153,7 +1184,7 @@
 
 <div class="viewcode-block" id="PlateModel.download_all">
 <a class="viewcode-back" href="../../plate_model_manager.html#plate_model_manager.PlateModel.download_all">[docs]</a>
-    <span class="k">def</span> <span class="nf">download_all</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">download_all</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Download all layers and all configured time-dependent rasters.&quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">readonly</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s2">&quot;Unable to download all in readonly mode.&quot;</span><span class="p">)</span>
@@ -1163,7 +1194,7 @@
                 <span class="bp">self</span><span class="o">.</span><span class="n">download_time_dependent_rasters</span><span class="p">(</span><span class="n">raster</span><span class="p">)</span></div>
 
 
-    <span class="k">def</span> <span class="nf">_get_layer_file_url</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">layer_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_get_layer_file_url</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">layer_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the download URL for a configured layer.</span>
 
 <span class="sd">        ``Rotations`` is stored as a top-level model entry, while geometry</span>
@@ -1189,7 +1220,7 @@
 
 <div class="viewcode-block" id="PlateModel.get_supported_reference_frames">
 <a class="viewcode-back" href="../../plate_model_manager.html#plate_model_manager.PlateModel.get_supported_reference_frames">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_supported_reference_frames</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">ReferenceFrame</span><span class="p">]:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_supported_reference_frames</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">ReferenceFrame</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the reference frames which this model supports.</span>
 
 <span class="sd">        If the model name ends with &quot;pmag_ref&quot;, we will consider it as a PMAG reference frame model.</span>
@@ -1220,7 +1251,7 @@
 
 <div class="viewcode-block" id="PlateModel.get_anchor_id_for_pmag_reference_frame">
 <a class="viewcode-back" href="../../plate_model_manager.html#plate_model_manager.PlateModel.get_anchor_id_for_pmag_reference_frame">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_anchor_id_for_pmag_reference_frame</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="kc">None</span><span class="p">]:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_anchor_id_for_pmag_reference_frame</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="kc">None</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the PMAG anchor plate ID when this model supports PMAG.</span>
 
 <span class="sd">        Models that expose PMAG through ``Attributes.PmagReferenceFrameAnchorPID``</span>

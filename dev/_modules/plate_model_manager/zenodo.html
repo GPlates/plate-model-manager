@@ -5,15 +5,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>plate_model_manager.zenodo &mdash; plate-model-manager 1.4.0rc1 documentation</title>
-      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=80d5e7a1" />
+  <title>plate_model_manager.zenodo &mdash; plate-model-manager 1.4.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/sidebar_tweaks.css?v=695f7a7b" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=67589dc7"></script>
+      <script src="../../_static/documentation_options.js?v=9172181d"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/js/theme.js"></script>
@@ -91,14 +91,14 @@
 <span class="c1">#    with this program; if not, write to Free Software Foundation, Inc.,</span>
 <span class="c1">#    51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.</span>
 <span class="c1">#</span>
-<span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span>
 
-<span class="kn">import</span> <span class="nn">requests</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
 
 
 <div class="viewcode-block" id="ZenodoRecord">
 <a class="viewcode-back" href="../../plate_model_manager.html#plate_model_manager.ZenodoRecord">[docs]</a>
-<span class="k">class</span> <span class="nc">ZenodoRecord</span><span class="p">:</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ZenodoRecord</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Helper for querying all versions of a Zenodo concept record.</span>
 
 <span class="sd">    The class fetches all versions for a given ``conceptrecid`` from the Zenodo</span>
@@ -108,7 +108,7 @@
 
 <div class="viewcode-block" id="ZenodoRecord.__init__">
 <a class="viewcode-back" href="../../generated/plate_model_manager.ZenodoRecord.html#plate_model_manager.ZenodoRecord.__init__">[docs]</a>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">conceptrecid</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">conceptrecid</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize a record client for a Zenodo concept record id.</span>
 
 <span class="sd">        :param conceptrecid:</span>
@@ -122,21 +122,21 @@
 
 <div class="viewcode-block" id="ZenodoRecord.get_all_versions">
 <a class="viewcode-back" href="../../plate_model_manager.html#plate_model_manager.ZenodoRecord.get_all_versions">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_all_versions</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">Dict</span><span class="p">]:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_all_versions</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">Dict</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Return all version records returned by the Zenodo API query.&quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">sub_records</span></div>
 
 
 <div class="viewcode-block" id="ZenodoRecord.get_all_version_ids">
 <a class="viewcode-back" href="../../plate_model_manager.html#plate_model_manager.ZenodoRecord.get_all_version_ids">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_all_version_ids</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_all_version_ids</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the list of record ids for all available versions.&quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="p">[</span><span class="n">record</span><span class="p">[</span><span class="s2">&quot;id&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_all_versions</span><span class="p">()]</span></div>
 
 
 <div class="viewcode-block" id="ZenodoRecord.get_version">
 <a class="viewcode-back" href="../../plate_model_manager.html#plate_model_manager.ZenodoRecord.get_version">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_version</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">id</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_version</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">id</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Return a specific version record by its record id.</span>
 
 <span class="sd">        :param id:</span>
@@ -155,7 +155,7 @@
 
 <div class="viewcode-block" id="ZenodoRecord.get_latest_version">
 <a class="viewcode-back" href="../../plate_model_manager.html#plate_model_manager.ZenodoRecord.get_latest_version">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_latest_version</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_latest_version</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the record marked as the latest version.</span>
 
 <span class="sd">        :raises Exception:</span>
@@ -172,14 +172,14 @@
 
 <div class="viewcode-block" id="ZenodoRecord.get_latest_version_id">
 <a class="viewcode-back" href="../../plate_model_manager.html#plate_model_manager.ZenodoRecord.get_latest_version_id">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_latest_version_id</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_latest_version_id</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the Zenodo record id of the latest version.&quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_latest_version</span><span class="p">()[</span><span class="s2">&quot;id&quot;</span><span class="p">]</span></div>
 
 
 <div class="viewcode-block" id="ZenodoRecord.get_file_links">
 <a class="viewcode-back" href="../../plate_model_manager.html#plate_model_manager.ZenodoRecord.get_file_links">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_file_links</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">id</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_file_links</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">id</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Return download links for all files in a version.</span>
 
 <span class="sd">        :param id:</span>
@@ -191,7 +191,7 @@
 
 <div class="viewcode-block" id="ZenodoRecord.get_filenames">
 <a class="viewcode-back" href="../../plate_model_manager.html#plate_model_manager.ZenodoRecord.get_filenames">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_filenames</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">id</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_filenames</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">id</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Return file names for all files in a version.</span>
 
 <span class="sd">        :param id:</span>
